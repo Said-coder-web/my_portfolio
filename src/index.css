@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  /* الافتراضي: فاتح */
+  --bg-900: #f2f2f2;
+  --bg-600: #ccc;
+  --text: #2a2a2a;
+  --shadow: #333;
+
+  main::after {
+    content: "";
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 90.7px;
+    height: 50px;
+    background-color: color-mix(in oklab, #f2f2f2 50%, transparent);
+    border-radius: 30px;
+    transition: scale 0.3s;
+    z-index: 0;
+
+    @media (max-width: 1024px) {
+      top: 30px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+/* وضع الجهاز (system): يتبع إعداد الجهاز */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg-900: #2a2a2a;
+    --bg-600: #737373;
+    --text: #fafafa;
+    --shadow: black;
+
+    main::after {
+      scale: initial;
+    }
+  }
+}
+
+/* فاتح يدوي */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-900: #f2f2f2;
+  --bg-600: #ccc;
+  --text: #2a2a2a;
+  --shadow: #333;
+
+  main::after {
+    scale: 100;
+  }
+}
+
+/* داكن يدوي */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-900: #2a2a2a;
+  --bg-600: #737373;
+  --text: #fafafa;
+  --shadow: black;
+
+  main::after {
+    scale: initial;
+  }
+}
+
+* {
+  font-family: "Outfit Variable", "Cairo Variable", sans-serif;
+}
+
+#root {
+  height: 100vh;
+  width: 100%;
+  padding: 20px;
+
+  @media (max-width: 640px) {
+    padding: 10px;
+  }
+}
+
+main {
+  border-radius: 1rem;
+  height: 100%;
+  background-color: color-mix(in oklab, #2a2a2a 50%, transparent);
+  overflow: hidden;
+  position: relative;
+
+  > section {
+    padding-top: 100px;
+    height: calc(100vh - 40px);
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-600) transparent;
+    z-index: 1;
+
+    @media (max-width: 640px) {
+      padding-top: 80px;
+    }
+  }
+}
+
+button {
+  cursor: pointer;
+}
