@@ -154,16 +154,15 @@ function ContactForm() {
               ? t.wait(cooldown)
               : t.send}
         </span>
-        <span>
-          {status === "sending" && (
-            <FontAwesomeIcon icon={faCircleNotch} color="#0593ffff" spin />
-          )}
-          {status === "error" && (
-            <FontAwesomeIcon icon={faCircleExclamation} color="#ff5252ff" />
-          )}
-
+        {status === "sending" && (
+          <FontAwesomeIcon icon={faCircleNotch} color="#0593ffff" spin />
+        )}
+        {status === "error" && (
+          <FontAwesomeIcon icon={faCircleExclamation} color="#ff5252ff" />
+        )}
+        {status !== "sending" && status !== "error" && status === "idle" && (
           <FontAwesomeIcon icon={faPaperPlane} />
-        </span>
+        )}
       </button>
 
       {status === "success" && <p role="status">{t.success}</p>}
